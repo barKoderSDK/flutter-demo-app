@@ -21,7 +21,7 @@ class VinSettingsPageState extends State<VinSettingsPage> {
   bool _allowBeep = true;
   bool _allowVibrate = false;
   DecodingSpeed _decodingSpeed = DecodingSpeed.slow;
-  BarkoderResolution _resolution = BarkoderResolution.high;
+  BarkoderResolution _resolution = BarkoderResolution.FHD;
   bool _allowContinuousScanning = false;
   bool _showBottomsheet = true;
   bool _allowMisshaped = false;
@@ -68,7 +68,7 @@ class VinSettingsPageState extends State<VinSettingsPage> {
       _allowBeep = true;
       _allowVibrate = true;
       _decodingSpeed = DecodingSpeed.fast;
-      _resolution = BarkoderResolution.normal;
+      _resolution = BarkoderResolution.HD;
       _allowContinuousScanning = false;
       _showBottomsheet = true;
       _allowMisshaped = false;

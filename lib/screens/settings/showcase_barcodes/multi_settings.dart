@@ -21,7 +21,7 @@ class MultiSettingsPageState extends State<MultiSettingsPage> {
   bool _allowBeep = true;
   bool _allowVibrate = false;
   DecodingSpeed _decodingSpeed = DecodingSpeed.normal;
-  BarkoderResolution _resolution = BarkoderResolution.high;
+  BarkoderResolution _resolution = BarkoderResolution.FHD;
   FormattingType _formating = FormattingType.disabled;
   String _charset = 'Not set';
   bool _allowContinuousScanning = true;
@@ -80,7 +80,7 @@ class MultiSettingsPageState extends State<MultiSettingsPage> {
       _allowBeep = true;
       _allowVibrate = true;
       _decodingSpeed = DecodingSpeed.fast;
-      _resolution = BarkoderResolution.normal;
+      _resolution = BarkoderResolution.HD;
       _formating = FormattingType.disabled;
       _charset = 'Not set';
       _allowContinuousScanning = false;

@@ -2,7 +2,6 @@ import 'package:barkoder/screens/scanner/widgets/button_barcode_info.dart';
 import 'package:barkoder_flutter/barkoder_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'dart:convert';
 
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,8 +21,8 @@ class ScannedBarcodeInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Uint8List? barcodeImageBytes;
-    if (barcodeResult.resultImageAsBase64 != null) {
-      barcodeImageBytes = base64Decode(barcodeResult.resultImageAsBase64!);
+    if (barcodeResult.resultImage != null) {
+      barcodeImageBytes = barcodeResult.resultImage!;
     }
 
     return Container(
@@ -41,7 +40,7 @@ class ScannedBarcodeInfo extends StatelessWidget {
         children: [
           Center(
             child: Text(
-              barcodeResult.barcodeType.toString().split('.').last,
+              barcodeResult.decoderResults.first.barcodeTypeName,
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ),
@@ -56,7 +55,7 @@ class ScannedBarcodeInfo extends StatelessWidget {
           const SizedBox(height: 8.0),
           Center(
             child: Text(
-              barcodeResult.textualData,
+              barcodeResult.decoderResults.first.textualData,
               style: const TextStyle(fontSize: 16),
             ),
           ),
@@ -79,11 +78,11 @@ class ScannedBarcodeInfo extends StatelessWidget {
                       icon: Icons.copy,
                       onTap: () {
                         Clipboard.setData(
-                            ClipboardData(text: barcodeResult.textualData));
+                            ClipboardData(text: barcodeResult.decoderResults.first.textualData));
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                               content: Text(
-                                  'Copied to clipboard: ${barcodeResult.textualData}')),
+                                  'Copied to clipboard: ${barcodeResult.decoderResults.first.textualData}')),
                         );
                       },
                     ),
@@ -96,7 +95,7 @@ class ScannedBarcodeInfo extends StatelessWidget {
                           scheme: 'mailto',
                           path: '',
                           query:
-                              'subject=Barcode CSV&body=${barcodeResult.textualData}',
+                              'subject=Barcode CSV&body=${barcodeResult.decoderResults.first.textualData}',
                         );
                         if (await canLaunchUrl(emailLaunchUri)) {
                           await launchUrl(emailLaunchUri);
@@ -144,7 +143,7 @@ class ScannedBarcodeInfo extends StatelessWidget {
                       icon: Icons.search,
                       onTap: () async {
                         final query =
-                            Uri.encodeComponent(barcodeResult.textualData);
+                            Uri.encodeComponent(barcodeResult.decoderResults.first.textualData);
                         final url = 'https://www.google.com/search?q=$query';
                         if (await canLaunchUrl(Uri.parse(url))) {
                           await launchUrl(Uri.parse(url),

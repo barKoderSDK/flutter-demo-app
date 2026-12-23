@@ -196,9 +196,9 @@ Run your Flutter app using `flutter run`.
 
 Barcode Scanner by barKoder is a sample app for exploring the barKoder Barcode Scanner SDK in a range of scanning scenarios. It is provided as a reference implementation, not a full application.
 
-Wheter from 1D or 2D barcodes, the barKoder API can capture the data reliably, accurately and suprisingly fast, even under very challnging conditions and environments.
+Whether from 1D or 2D barcodes, the barKoder API can capture the data reliably, accurately and surprisingly fast, even under very challenging conditions and environments.
 
-You can test the barKoder Barcode Scanner SDK at your convenience by signing up for a free trial
+You can test the barKoder Barcode Scanner SDK at your convenience with a [free trial license](https://barkoder.com/trial): 30 days on up to 25 devices.
 
 ### Barcode types
 
@@ -251,7 +251,7 @@ Sets the resolution for barcode scanning.
 Example usage:
 
 ```
-BarkoderResolution resolution = BarkoderResolution.HIGH;
+BarkoderResolution resolution = BarkoderResolution.FHD;
 await _barkoder.setBarkoderResolution(resolution);
 print('Barkoder resolution set to:$resolution');
 ```
@@ -372,3 +372,9 @@ print('Region of interest set to visible:$roiVisible');
 ## Licensing
 
 The mobile barcode reader SDK by barKoder is designed to allow barcode scanning even without a valid license. However, to maintain security and privacy, all scanning results are obfuscated with (*) asterisk characters. In order to alleviate that you can either get a trial license (to test the software out) or procure a production license that can be used within a production app.
+
+In this app, put your key where `lib/screens/scanner/screens/barcode_scanner.dart` says `YOUR_LICENSE_KEY`.
+
+## License
+
+This sample's code is under the MIT license (see `LICENSE`). The barKoder SDK it uses is licensed by barKoder Ltd. under its own terms.
