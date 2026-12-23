@@ -21,7 +21,7 @@ class PdfSettingsPageState extends State<PdfSettingsPage> {
   bool _allowBeep = true;
   bool _allowVibrate = false;
   DecodingSpeed _decodingSpeed = DecodingSpeed.slow;
-  BarkoderResolution _resolution = BarkoderResolution.high;
+  BarkoderResolution _resolution = BarkoderResolution.FHD;
   FormattingType _formating = FormattingType.aamva;
   String _charset = 'Not set';
   bool _allowContinuousScanning = false;
@@ -68,7 +68,7 @@ class PdfSettingsPageState extends State<PdfSettingsPage> {
       _allowBeep = true;
       _allowVibrate = true;
       _decodingSpeed = DecodingSpeed.fast;
-      _resolution = BarkoderResolution.normal;
+      _resolution = BarkoderResolution.HD;
       _formating = FormattingType.disabled;
       _charset = 'Not set';
       _allowContinuousScanning = false;

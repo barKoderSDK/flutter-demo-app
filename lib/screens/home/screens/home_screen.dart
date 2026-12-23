@@ -237,7 +237,7 @@ SizedBox _buildBottomAppBar(BuildContext context) {
                   //       true,
                   //       true,
                   //       DecodingSpeed.slow,
-                  //       BarkoderResolution.high,
+                  //       BarkoderResolution.FHD,
                   //       FormattingType.disabled,
                   //       'Not set',
                   //       false,

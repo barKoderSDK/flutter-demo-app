@@ -35,7 +35,7 @@ Future<DecodingSpeed> getDecodingSpeedSetting(String key) async {
 Future<BarkoderResolution> getResolutionSetting(String key) async {
   final prefs = await SharedPreferences.getInstance();
   String? resolution = prefs.getString(key);
-  if (resolution == null) return BarkoderResolution.normal;
+  if (resolution == null) return BarkoderResolution.HD;
   return BarkoderResolution.values.firstWhere((e) => e.toString() == resolution);
 }
 

@@ -21,7 +21,7 @@ class OneDSettingsPageState extends State<OneDSettingsPage> {
   bool _allowBeep = true;
   bool _allowVibrate = false;
   DecodingSpeed _decodingSpeed = DecodingSpeed.slow;
-  BarkoderResolution _resolution = BarkoderResolution.normal;
+  BarkoderResolution _resolution = BarkoderResolution.HD;
   FormattingType _formating = FormattingType.disabled;
   String _charset = 'Not set';
   bool _allowContinuousScanning = false;
@@ -74,7 +74,7 @@ class OneDSettingsPageState extends State<OneDSettingsPage> {
       _allowBeep = true;
       _allowVibrate = true;
       _decodingSpeed = DecodingSpeed.fast;
-      _resolution = BarkoderResolution.high;
+      _resolution = BarkoderResolution.FHD;
       _formating = FormattingType.disabled;
       _charset = 'Not set';
       _allowContinuousScanning = false;

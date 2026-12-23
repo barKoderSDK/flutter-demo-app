@@ -44,7 +44,7 @@ class BarcodeScanner extends StatefulWidget {
     this.allowBeep = true,
     this.allowVibrate = true,
     this.changeSpeed = DecodingSpeed.normal,
-    this.changeResolution = BarkoderResolution.normal,
+    this.changeResolution = BarkoderResolution.HD,
     this.changeFormatting = FormattingType.disabled,
     this.changeCharset = 'Not set',
     this.continuousScanning = false,
@@ -148,8 +148,8 @@ class BarcodeScannerState extends State<BarcodeScanner> with WidgetsBindingObser
         _scannedCount++;
 
         recentScans.add({
-          'name': result.textualData,
-          'type': result.barcodeType.toString().split('.').last,
+          'name': result.decoderResults.first.textualData,
+          'type': result.decoderResults.first.barcodeTypeName,
         });
       });
     });
@@ -282,12 +282,12 @@ class BarcodeScannerState extends State<BarcodeScanner> with WidgetsBindingObser
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${result.barcodeType.toString().split('.').last}: ',
+                          '${result.decoderResults.first.barcodeTypeName}: ',
                           style: const TextStyle(
                               color: AppColor.mainRed, fontSize: 14.0),
                         ),
                         Text(
-                          result.textualData,
+                          result.decoderResults.first.textualData,
                           style: const TextStyle(
                               color: Colors.white, fontSize: 14.0),
                         ),
